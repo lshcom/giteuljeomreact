@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React 완전 기초 학습 교재 - 무료 다운로드</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .brand-logo {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-logo::before {
+            content: '⭐';
+            font-size: 1.2em;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            color: #333;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .download-section {
+            text-align: center;
+            margin: 50px 0 30px 0;
+            padding: 40px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 20px;
+            color: white;
+        }
+
+        .download-section h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .download-section p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: white;
+            color: #f5576c;
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.3em;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .download-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .info-section {
+            background: #e8f5e9;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .info-section h3 {
+            color: #2e7d32;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-section li {
+            color: #1b5e20;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(46, 125, 50, 0.1);
+            font-size: 1.05em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-section li:last-child {
+            border-bottom: none;
+        }
+
+        .usage-steps {
+            background: #fff3e0;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .usage-steps h3 {
+            color: #e65100;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content h4 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .step-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 40px;
+            background: #f8f9fa;
+            color: #666;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .header p {
+                font-size: 1em;
+            }
+
+            .brand-logo {
+                position: static;
+                justify-content: center;
+                margin-bottom: 20px;
+                font-size: 1.5em;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .download-btn {
+                padding: 15px 35px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="brand-logo">기틀점</div>
+                <h1>🚀 React 완전 기초 학습 교재</h1>
+                <p>프로그래밍을 한 번도 안 해본 사람도 쉽게 배울 수 있는<br>무료 인터랙티브 학습 교재</p>
+            </div>
+
+            <div class="content">
+                <div class="feature-grid">
+                    <div class="feature">
+                        <div class="feature-icon">🎓</div>
+                        <h3>완전 초보 OK</h3>
+                        <p>코딩 경험이 전혀 없어도 따라할 수 있어요</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">💻</div>
+                        <h3>실습 중심</h3>
+                        <p>직접 코드를 작성하며 배우는 인터랙티브 학습</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🔓</div>
+                        <h3>단계별 학습</h3>
+                        <p>레슨을 완료하면 다음 단계가 열려요</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">💯</div>
+                        <h3>100% 무료</h3>
+                        <p>인터넷 없이도 사용 가능한 HTML 파일</p>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>📚 학습 내용</h3>
+                    <ul>
+                        <li>✓ React 기초 개념 (컴포넌트, JSX)</li>
+                        <li>✓ State와 이벤트 처리</li>
+                        <li>✓ 조건부 렌더링</li>
+                        <li>✓ 리스트와 반복문</li>
+                        <li>✓ Props와 컴포넌트 재사용</li>
+                        <li>✓ 실전 예제 (카운터, Todo 앱 등)</li>
+                    </ul>
+                </div>
+
+                <div class="download-section">
+                    <h2>지금 바로 다운로드하세요! <span class="badge">FREE</span></h2>
+                    <p>단 한 번의 클릭으로 React 학습을 시작할 수 있어요</p>
+                    <button class="download-btn" onclick="downloadFile()">
+                        ⬇️ 무료 다운로드
+                    </button>
+                </div>
+
+                <div class="usage-steps">
+                    <h3>📖 사용 방법</h3>
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>다운로드</h4>
+                            <p>위 버튼을 클릭하여 HTML 파일을 다운로드하세요</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>파일 실행</h4>
+                            <p>다운로드한 파일을 더블클릭하면 브라우저에서 자동으로 열려요</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>학습 시작</h4>
+                            <p>레슨을 선택하고 코드를 작성하며 React를 배워보세요!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; padding: 20px; background: #e3f2fd; border-radius: 15px; margin-top: 30px;">
+                    <p style="color: #1565c0; font-size: 1.1em; line-height: 1.8;">
+                        💡 <strong>팁:</strong> 인터넷 연결 없이도 사용할 수 있어요!<br>
+                        언제 어디서나 자유롭게 학습하세요 😊
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>
+                    <strong style="color: #667eea; font-size: 1.1em;">기틀점</strong> | 
+                    만든이 주소: <a href="mailto:sihui7473@gmail.com">sihui7473@gmail.com</a> | 
+                    인스타그램: <a href="https://instagram.com/dlxihu" target="_blank">@dlxihu</a>
+                </p>
+                <p style="margin-top: 15px; font-size: 0.9em;">
+                    이 교재는 모두가 코딩을 쉽게 접했으면 좋겠어서 만들었습니다.<br>
+                    무료이니 다들 많이 배포해주세요! ❤️
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function downloadFile() {
+            try {
+                // 교재 파일 가져오기
+                const response = await fetch('react-learning-workbook-improved.html');
+                const blob = await response.blob();
+                
+                // 다운로드 링크 생성
+                const url = window.URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'react-learning-workbook-improved.html';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                window.URL.revokeObjectURL(url);
+                
+                // 성공 메시지
+                alert('✅ 다운로드가 완료되었습니다!\n\n파일을 더블클릭하면 바로 학습을 시작할 수 있어요 😊');
+            } catch (error) {
+                alert('❌ 다운로드 중 오류가 발생했습니다.\n\n두 파일(download-site.html과 react-learning-workbook-improved.html)이 같은 폴더에 있는지 확인해주세요.');
+                console.error('Download error:', error);
+            }
+        }
+    </script>
+</body>
+</html>
